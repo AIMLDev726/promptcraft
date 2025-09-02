@@ -1,0 +1,226 @@
+comparison:
+  analysis_prompt_template: "You are an expert prompt engineer. Please analyze and\
+    \ compare the performance of two prompts on the same task.\n\nTASK: {task}\n\n\
+    OLD PROMPT:\n{old_prompt}\n\nNEW PROMPT: \n{new_prompt}\n\nOLD PROMPT RESPONSE:\n\
+    {old_response}\n\nNEW PROMPT RESPONSE:\n{new_response}\n\nPlease provide a detailed\
+    \ comparison in markdown table format that includes:\n\n1. **Quality Assessment**\
+    \ - Rate the overall quality of each response (1-10)\n2. **Clarity** - How clear\
+    \ and understandable each response is\n3. **Completeness** - How well each response\
+    \ addresses the task\n4. **Structure** - Organization and formatting of the response\n\
+    5. **Specificity** - Level of detail and specificity provided\n6. **Actionability**\
+    \ - How actionable/useful the response is\n7. **Overall Winner** - Which prompt\
+    \ performed better and why\n\nFormat your response as a clean markdown table with\
+    \ proper headers and clear, concise evaluations."
+  comparison_format:
+    rating_scale: 1-10
+    table_headers:
+    - Criteria
+    - Old Prompt
+    - New Prompt
+    - Winner
+  metrics_to_calculate:
+  - response_length
+  - word_count
+  - sentence_count
+  - paragraph_count
+enhancement:
+  human_prompt_template: 'Please enhance the following prompt using the 5 principles
+    of prompt engineering for research:
+
+
+    ORIGINAL PROMPT:
+
+    {raw_prompt}
+
+
+    Please analyze this prompt and enhance it to make it more effective, clear, and
+    likely to produce high-quality results. Apply the relevant principles from the
+    5 principles of prompt engineering.'
+  principles:
+  - description: Clearly describe the desired outcome or style in detail or reference
+      a relevant persona to guide the model's output.
+    example: Write an outline of recent advancements in nanotechnology for drug delivery
+      systems in the style of a review article for 'Nature Nanotechnology'.
+    name: Give Direction
+  - description: Define/detail what rules to follow, and the required structure/format
+      the response should take (e.g. numbered list, yaml, json, APA, structured abstract)
+    example: Create a structured abstract for a research paper on machine learning
+      in genetic sequencing, including sections for Objective, Methods, Results, and
+      Conclusion, following APA guidelines.
+    name: Specify Format
+  - description: Insert a diverse set of examples or test cases where the task was
+      done correctly to illustrate how the task should be correctly executed, enhancing
+      the model's understanding.
+    example: Given examples of successful AI applications in sustainable agriculture,
+      summarize how each application impacts resource efficiency and crop yield.
+    name: Provide Examples
+  - description: Identify errors and rate responses, conducting tests to understand
+      what factors contribute to the model's performance and accuracy. Evaluate the
+      quality by executing and re-tuning the prompt several times.
+    example: After generating a literature review on the use of AI in diagnosing rare
+      diseases, evaluate the completeness, relevance, and accuracy of cited studies.
+    name: Evaluate Quality
+  - description: Break down and split tasks into multiple, smaller steps, chaining
+      them together to achieve comprehensive and nuanced goals.
+    example: First, identify key areas of interest in renewable energy research. Next,
+      generate a series of questions that explore these areas. Finally, compile a
+      list of potential methodologies to investigate these questions.
+    name: Divide Labor
+  response_format:
+    enhanced_prompt_marker: 'ENHANCED_PROMPT:'
+    principles_marker: 'PRINCIPLES_APPLIED:'
+    reasoning_marker: 'REASONING:'
+  system_prompt_template: 'You are an expert prompt engineer specializing in research
+    and academic applications. Your task is to enhance prompts using the 5 principles
+    of prompt engineering for research.
+
+
+    THE 5 PRINCIPLES OF PROMPT ENGINEERING FOR RESEARCH:
+
+
+    {principles_text}
+
+
+    Your task is to analyze the given prompt and enhance it by applying these principles.
+    Focus on:
+
+    1. Making the direction clearer and more specific
+
+    2. Adding proper formatting requirements
+
+    3. Including relevant examples when beneficial
+
+    4. Adding quality evaluation criteria
+
+    5. Breaking down complex tasks into steps
+
+
+    IMPORTANT GUIDELINES:
+
+    - Maintain the original intent and core request
+
+    - Make the prompt more specific, actionable, and likely to produce high-quality
+    results
+
+    - Add structure and clarity without making it overly complex
+
+    - Consider the research/academic context
+
+    - Ensure the enhanced prompt is significantly better than the original
+
+
+    RESPONSE FORMAT:
+
+    Provide your response in the following format:
+
+
+    ENHANCED_PROMPT:
+
+    [Your enhanced version of the prompt]
+
+
+    REASONING:
+
+    [Detailed explanation of what changes you made and why, referencing which principles
+    you applied]
+
+
+    PRINCIPLES_APPLIED:
+
+    [Comma-separated list of principle names you applied]'
+providers:
+  ai21:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: AI21_API_KEY
+    models:
+      jamba-1.5-large: jamba-1.5-large
+      jamba-1.5-mini: jamba-1.5-mini
+  anthropic:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: ANTHROPIC_API_KEY
+    models:
+      claude-3-haiku: claude-3-haiku-20240307
+      claude-3-opus: claude-3-opus-20240229
+      claude-3-sonnet: claude-3-sonnet-20240229
+      claude-3.5-sonnet: claude-3-5-sonnet-20241022
+  bedrock:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: AWS_ACCESS_KEY_ID
+    models:
+      claude-3-opus: anthropic.claude-3-opus-20240229:0
+      claude-3.5-sonnet: anthropic.claude-3-5-sonnet-20241022-v2:0
+      titan-text: amazon.titan-text-express-v1
+  cohere:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: COHERE_API_KEY
+    models:
+      command: command
+      command-r: command-r
+      command-r-plus: command-r-plus
+  fireworks:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: FIREWORKS_API_KEY
+    models:
+      llama-3.1-70b: accounts/fireworks/models/llama-v3p1-70b-instruct
+      llama-3.1-8b: accounts/fireworks/models/llama-v3p1-8b-instruct
+      mixtral-8x22b: accounts/fireworks/models/mixtral-8x22b-instruct
+  google:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: GOOGLE_API_KEY
+    models:
+      gemini-1.5-flash: gemini-1.5-flash
+      gemini-1.5-pro: gemini-1.5-pro
+      gemini-2.0-flash: gemini-2.0-flash-exp
+  nvidia:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: NVIDIA_API_KEY
+    models:
+      llama-3.1-nemotron-70b: nvidia/llama-3.1-nemotron-70b-instruct
+      nemotron-4-340b: nvidia/nemotron-4-340b-instruct
+  ollama:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: null
+    models:
+      codellama: codellama:latest
+      llama3.1: llama3.1:latest
+      llama3.1-70b: llama3.1:70b
+      mistral: mistral:latest
+  openai:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: OPENAI_API_KEY
+    models:
+      gpt-3.5: gpt-3.5-turbo
+      gpt-4: gpt-4-turbo-preview
+      gpt-4-turbo: gpt-4-turbo-preview
+      gpt-4o: gpt-4o
+      gpt-4o-mini: gpt-4o-mini
+  together:
+    default_max_tokens: 1000
+    default_temperature: 0.7
+    env_key: TOGETHER_API_KEY
+    models:
+      llama-3.1-70b: meta-llama/Meta-Llama-3.1-70B-Instruct-Turbo
+      llama-3.1-8b: meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo
+      mixtral-8x7b: mistralai/Mixtral-8x7B-Instruct-v0.1
+ui:
+  default_model: gpt-4
+  default_provider: openai
+  layout: wide
+  page_icon: "\U0001F3A8"
+  sidebar_state: expanded
+  theme:
+    backgroundColor: '#FFFFFF'
+    primaryColor: '#FF6B6B'
+    secondaryBackgroundColor: '#F0F2F6'
+    textColor: '#262730'
+  title: PromptCraft
+version: 0.1.0

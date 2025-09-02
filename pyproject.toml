@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptcraft"
+version = "0.1.0"
+description = "Advanced prompt enhancement and comparison library using the 5 principles of prompt engineering"
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [
+    {name = "PromptCraft Team"}
+]
+license = {text = "MIT"}
+keywords = ["prompt", "engineering", "ai", "llm", "enhancement"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "langchain>=0.2.0",
+    "langchain-openai>=0.1.0",
+    "langchain-anthropic>=0.1.0",
+    "langchain-google-vertexai>=1.0.0",
+    "langchain-aws>=0.1.0",
+    "langchain-cohere>=0.1.0",
+    "langchain-fireworks>=0.1.0",
+    "langchain-ollama>=0.1.0",
+    "langchain-together>=0.1.0",
+    "langchain-ai21>=0.1.0",
+    "langchain-nvidia-ai-endpoints>=0.1.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "streamlit>=1.28.0",
+    "asyncio-throttle>=1.0.0",
+    "python-dotenv>=1.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/promptcraft/promptcraft"
+Repository = "https://github.com/promptcraft/promptcraft"
+Documentation = "https://promptcraft.readthedocs.io"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["promptcraft*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
