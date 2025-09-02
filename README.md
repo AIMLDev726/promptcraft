@@ -116,23 +116,6 @@ Break complex tasks into simple steps
 - **Before**: "Create a marketing campaign"
 - **After**: "Step 1: Define target audience. Step 2: Identify their main problem. Step 3: Create 3 key messages. Step 4: Choose best channels for each message"
 
-## What People Are Saying
-
-*"PromptCraft turned our vague AI requests into precise instructions. Our content quality improved dramatically."* - Marketing Manager
-
-*"I went from trial-and-error prompting to systematic prompt engineering. Game changer for our customer support automation."* - Operations Director
-
-*"Finally, a tool that makes prompt engineering accessible without the technical jargon."* - Small Business Owner
-
-## Who Uses PromptCraft
-
-**Content Creators** - Generate more engaging blog posts, social media content, and marketing copy
-**Developers** - Build better AI-powered features with reliable prompts
-**Business Owners** - Automate customer communication and content creation
-**Marketers** - Create consistent, effective campaigns across all channels
-**Customer Support Teams** - Develop helpful, consistent response templates
-**Anyone Working with AI** - Get better results with less trial and error
-
 ## Documentation
 
 Our documentation is written by humans, for humans. No jargon, just practical guidance:
